@@ -80,6 +80,27 @@ main{padding:32px 16px 0}
 .frame{display:block;width:288px;height:360px;background:var(--ink);border:var(--px) solid var(--ink);box-shadow:0 0 0 var(--px) var(--d2),0 calc(var(--px)*2) 0 calc(var(--px)*1) #000}
 .frame video,.frame img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;image-rendering:crisp-edges}
 .moment figcaption{max-width:288px;text-align:center;font:500 18px/1.4 var(--body);color:var(--chalk)}
+/* ---- how a run works: the run strip (Josh's pick, round 3, 18 December). One six-alley House run as the game drew it (seed 7): each alley's backdrop
+   (PixelLab, the level's first game) at 2x, its two games' targets in the game's pips, its champions' crest (PixelLab, 34 px at 2x) in the boss circle.
+   The targets grow row by row; each row lights and its targets count up as it comes on screen (never under reduced motion, never without JavaScript). ---- */
+.run{margin:72px auto 0;display:grid;justify-items:center;gap:22px}
+.alleys{display:grid;gap:14px;width:100%;max-width:360px;margin:0;padding:0;list-style:none}
+.al{position:relative;height:80px}
+.al .scene{position:absolute;inset:0;overflow:hidden;display:flex;justify-content:center;background:var(--ink);box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--d2)}
+.al .scene img{flex:none;display:block;width:360px;height:80px;transition:filter .7s ease-out}
+.al .nm{position:absolute;left:8px;top:8px;padding:3px 8px 4px;background:rgba(29,16,10,.9);font:500 15px/1 var(--body);letter-spacing:.02em;color:var(--chalk);white-space:nowrap}
+.al .tg{position:absolute;right:92px;bottom:8px;display:flex;gap:4px}
+.al .tg b,.al .champ b{display:block;min-width:calc(var(--w,3)*1ch + 14px);padding:3px 6px 4px;text-align:center;font:500 var(--fs,15px)/1 var(--body);font-variant-numeric:tabular-nums;
+  color:var(--tc,var(--dim));background:rgba(29,16,10,.9);border:2px solid var(--dim);border-radius:3px;transition:opacity .5s}
+.al .champ{position:absolute;right:6px;top:2px;width:76px;height:76px}
+.al .champ i{display:grid;place-items:center;width:76px;height:76px;border:2px solid var(--red);border-radius:50%;background:var(--ink);overflow:hidden;box-shadow:0 0 0 2px var(--ink)}
+.al .champ img{display:block;width:68px;height:68px}
+.al .champ b{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);color:#fff8e8;background:var(--red);border-color:var(--ink)}
+.al:nth-child(1){--fs:14px}.al:nth-child(2){--fs:15px}.al:nth-child(3){--fs:16px;--tc:#dcbe8e}
+.al:nth-child(4){--fs:17px;--tc:#e8cf9f}.al:nth-child(5){--fs:18px;--tc:var(--chalk)}.al:nth-child(6){--fs:20px;--tc:#fff2d0}
+.al.dark .scene img{filter:brightness(.3) saturate(.6)}
+.al.dark b{opacity:.25}
+.run figcaption{max-width:328px;text-align:center;font:500 18px/1.4 var(--body);color:var(--chalk)}
 .again{display:flex;justify-content:center;margin:72px 0 0}
 footer{margin:88px auto 0;padding:24px 16px max(32px,calc(env(safe-area-inset-bottom) + 20px));max-width:960px;border-top:var(--px) solid var(--d1);
   display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;align-items:baseline;text-align:center}
@@ -108,6 +129,20 @@ footer nav .hub{font-weight:400;color:var(--dim);border-bottom-color:transparent
   .desk p{margin:0;white-space:nowrap;font:500 14px/1.45 var(--body);color:var(--dim);text-align:left}
   main{padding-top:64px}
   .moments{grid-template-columns:repeat(3,288px);gap:56px}
+  .run{margin-top:96px;gap:30px}
+  /* the same strip at 3x, one alley under another as on a phone */
+  .alleys{gap:22px;max-width:540px}
+  .al{height:120px}
+  .al .scene{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--d2)}
+  .al .scene img{width:540px;height:120px}
+  .al .nm{left:12px;top:12px;padding:4px 10px 6px;font-size:20px}
+  .al .tg{right:136px;bottom:12px;gap:6px}
+  .al .tg b,.al .champ b{min-width:calc(var(--w,3)*1ch + 20px);padding:4px 8px 6px;font-size:calc(var(--fs,15px)*1.35);border-width:3px}
+  .al .champ{right:9px;top:3px;width:114px;height:114px}
+  .al .champ i{width:114px;height:114px;border-width:3px;box-shadow:0 0 0 3px var(--ink)}
+  .al .champ img{width:102px;height:102px}
+  .al .champ b{bottom:-16px}
+  .run figcaption{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){.play:active{transform:none}}
 </style>
@@ -147,6 +182,24 @@ footer nav .hub{font-weight:400;color:var(--dim);border-bottom-color:transparent
       <figcaption>Between games, buy special pins and place them on your rack.</figcaption>
     </figure></li>
   </ul>
+
+  <figure class="run">
+    <ol class="alleys" role="img" aria-label="A six-alley run. At each alley, two games, then the alley's champions. Riverdale Lanes: 60, 75, then the Crabs at 90. Beacon Lanes: 100, 125, the Rams at 165. Junction Lanes: 190, 240, the Locusts at 315. Liberty Lanes: 340, 425, the Polar Bears at 480. Allan Gardens Lanes: 560, 645, the Raccoons at 730. Bluffs Lanes: 760, 875, the Vultures at 990.">
+      <li class="al"><span class="scene"><img class="px" src="img/run/riverdale-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Riverdale Lanes</span>
+        <span class="tg" style="--w:2"><b>60</b><b>75</b></span><span class="champ" style="--w:2"><i><img class="px" src="img/run/crest-side.png" width="68" height="68" alt="" loading="lazy"></i><b>90</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/beacon-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Beacon Lanes</span>
+        <span class="tg"><b>100</b><b>125</b></span><span class="champ"><i><img class="px" src="img/run/crest-sweep.png" width="68" height="68" alt="" loading="lazy"></i><b>165</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/junction-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Junction Lanes</span>
+        <span class="tg"><b>190</b><b>240</b></span><span class="champ"><i><img class="px" src="img/run/crest-bare.png" width="68" height="68" alt="" loading="lazy"></i><b>315</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/liberty-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Liberty Lanes</span>
+        <span class="tg"><b>340</b><b>425</b></span><span class="champ"><i><img class="px" src="img/run/crest-cold.png" width="68" height="68" alt="" loading="lazy"></i><b>480</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/allan-gardens-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Allan Gardens Lanes</span>
+        <span class="tg"><b>560</b><b>645</b></span><span class="champ"><i><img class="px" src="img/run/crest-pick.png" width="68" height="68" alt="" loading="lazy"></i><b>730</b></span></li>
+      <li class="al"><span class="scene"><img class="px" src="img/run/bluffs-lanes.png" width="360" height="80" alt="" loading="lazy"></span><span class="nm">Bluffs Lanes</span>
+        <span class="tg"><b>760</b><b>875</b></span><span class="champ"><i><img class="px" src="img/run/crest-fine.png" width="68" height="68" alt="" loading="lazy"></i><b>990</b></span></li>
+    </ol>
+    <figcaption>Two games, then the alley’s champions. Lose any game and the run is over.</figcaption>
+  </figure>
 
   <div class="again"><a class="play" href="https://joshlitwin.github.io/bowl-rogue/play/">Play</a></div>
 </main>
@@ -277,6 +330,18 @@ if(!still.matches){
       if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load();}v.play().catch(()=>{});}else v.pause();}),{threshold:.35});
     loops.forEach(v=>io.observe(v));
   }else loops.forEach(v=>{v.preload='auto';v.autoplay=true;v.play().catch(()=>{});});
+}
+
+/* ---------- the run strip: each alley lights as it comes on screen, in play order, and its targets count up. Still under reduced motion ---------- */
+if(!still.matches&&'IntersectionObserver' in window){
+  const rows=[...document.querySelectorAll('.al')],queue=[];let busy=false;
+  rows.forEach(r=>r.classList.add('dark'));
+  const count=(el,to,ms)=>{const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f);})(t0);};
+  const next=()=>{if(!queue.length){busy=false;return;}busy=true;queue.sort((a,b)=>rows.indexOf(a)-rows.indexOf(b));const r=queue.shift();
+    r.classList.remove('dark');r.querySelectorAll('b').forEach(b=>count(b,+b.dataset.t,750));setTimeout(next,220);};
+  rows.forEach(r=>r.querySelectorAll('b').forEach(b=>{b.dataset.t=b.textContent;}));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);queue.push(e.target);}});if(!busy)next();},{threshold:.6});
+  rows.forEach(r=>io.observe(r));
 }
 </script>
 </body>

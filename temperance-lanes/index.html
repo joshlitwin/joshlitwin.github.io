@@ -106,6 +106,10 @@ main{padding:32px 16px 0}
 .al.dark .scene img{filter:brightness(.3) saturate(.6)}
 .al.dark b{opacity:.25}
 .run figcaption{max-width:328px;text-align:center;font:500 18px/1.4 var(--body);color:var(--chalk)}
+/* the trailer (Josh, 18 December: "Short is good!", then on this page): 30 s, 9:16, a poster and controls, never autoplaying */
+.trailer{margin:72px auto 0;display:grid;justify-items:center;gap:14px}
+.trailer video{display:block;width:min(360px,calc(100vw - 48px));height:auto;aspect-ratio:9/16;background:var(--ink);box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--d2)}
+.trailer figcaption{font:400 14px/1 var(--body);letter-spacing:.04em;color:var(--dim)}
 .again{display:flex;justify-content:center;margin:72px 0 0}
 footer{margin:88px auto 0;padding:24px 16px max(32px,calc(env(safe-area-inset-bottom) + 20px));max-width:960px;border-top:var(--px) solid var(--d1);
   display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;align-items:baseline;text-align:center}
@@ -205,6 +209,11 @@ footer nav .hub{font-weight:400;color:var(--dim);border-bottom-color:transparent
         <span class="tg"><b>760</b><b>875</b></span><span class="champ"><i><img class="px" src="img/run/crest-fine.png" width="68" height="68" alt="" loading="lazy"></i><b>990</b></span></li>
     </ol>
     <figcaption>Two games, then the alley’s champions. Lose any game and the run is over.</figcaption>
+  </figure>
+
+  <figure class="trailer">
+    <video controls playsinline preload="none" width="540" height="960" poster="trailer/trailer-30s-poster.jpg" aria-label="Temperance Lanes trailer, 30 seconds"><source src="trailer/trailer-30s.mp4" type="video/mp4"></video>
+    <figcaption>Trailer · 30 s</figcaption>
   </figure>
 
   <div class="again"><a class="play" href="https://joshlitwin.github.io/bowl-rogue/play/">Play</a></div>

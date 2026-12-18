@@ -288,7 +288,11 @@ function render(){
   else{
     pic.innerHTML='';
     const cs=getComputedStyle(hero),avail=Math.min(hero.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),576);
-    const room=innerHeight-(document.querySelector('.go').getBoundingClientRect().bottom+scrollY)-20-12-8;   // the picture fills what's left above the fold under Play
+    // the picture fills what's left above the fold under Play, measured against the tallest the screen gets (Safari's bars hidden, 100lvh), so the picture
+    // doesn't change size as the bars come and go (Josh, 18 December: "changes size as I scroll ... I like the longer image better")
+    const lv=document.createElement('div');lv.style.cssText='position:absolute;top:0;height:100vh;height:100lvh;width:0;visibility:hidden';document.body.appendChild(lv);
+    const tall=Math.max(innerHeight,lv.offsetHeight);lv.remove();
+    const room=tall-(document.querySelector('.go').getBoundingClientRect().bottom+scrollY)-20-12-8;
     s=avail>=540?3:2;   // 18 December (Josh: "could be zoomed out - a bit too big and blocky"): x2 on a phone, more of the lane in view
     W=Math.min(180,Math.floor(avail/s));H=Math.max(kH,Math.min(220,Math.floor(room/s)));
   }
@@ -307,7 +311,7 @@ function flicker(){
   (function step(){if(i>=seq.length){nctx.putImageData(frames[0],0,0);setTimeout(flicker,8000+Math.random()*9000);return;}
     nctx.putImageData(frames[(i+1)%2],0,0);setTimeout(step,seq[i++]+40);})();
 }
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,80);});
+let rt,lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW&&!wide.matches)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(render,80);});   // a height-only resize (Safari's bars) keeps the picture as it is
 Promise.all([Promise.all(PICS.map(i=>i.decode().catch(()=>{}))),document.fonts.ready]).then(()=>{render();setTimeout(flicker,6000);});
 
 /* ---------- Send notes: shown only once FEEDBACK_URL (top of the page) is set ---------- */

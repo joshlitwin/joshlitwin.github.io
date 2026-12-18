@@ -289,8 +289,8 @@ function render(){
     pic.innerHTML='';
     const cs=getComputedStyle(hero),avail=Math.min(hero.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),576);
     const room=innerHeight-(document.querySelector('.go').getBoundingClientRect().bottom+scrollY)-20-12-8;   // the picture fills what's left above the fold under Play
-    s=3;if(Math.floor(room/s)<kH)s=2;
-    W=Math.min(180,Math.floor(avail/s));H=Math.max(kH,Math.min(190,Math.floor(room/s)));
+    s=avail>=540?3:2;   // 18 December (Josh: "could be zoomed out - a bit too big and blocky"): x2 on a phone, more of the lane in view
+    W=Math.min(180,Math.floor(avail/s));H=Math.max(kH,Math.min(220,Math.floor(room/s)));
   }
   const x0=Math.max(0,Math.min(180-W,Math.round(CX-W/2))),y0=big?0:Math.max(0,KEEP[1]+6-H);
   const box=document.createElement('div');box.className='shot';
